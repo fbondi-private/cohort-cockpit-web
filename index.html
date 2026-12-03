@@ -889,7 +889,9 @@ body.deck #pannelloAccessi{display:none}
       Object.keys(localStorage).filter(k => k.startsWith('cohort-cockpit-web-v1:'))
         .forEach(k => localStorage.removeItem(k));
     } catch (e) {}
-    try { await sb.auth.signOut(); } catch (e) {}
+    // solo questo dispositivo (la sessione si chiude anche sul server); prima chiudeva
+    // tutte le sessioni dell'account, anche sugli altri dispositivi
+    try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {}
     location.replace(location.pathname);
   }
 
