@@ -226,6 +226,9 @@ section{margin-top:44px}
 @media (max-width:560px){#covidIndTable td:first-child{min-width:140px}}
 .kpis.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:760px){.kpis.k3{grid-template-columns:minmax(0,1fr)}}
+.kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1000px){.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.kpis.k4{grid-template-columns:1fr}}
 .fs-controls{display:flex; gap:12px 18px; flex-wrap:wrap; align-items:flex-end; margin-bottom:12px}
 .fs-controls .ctl select{min-width:190px}
 .fs-det{font-size:12.5px; color:var(--muted); display:flex; gap:6px; align-items:center}
@@ -674,6 +677,8 @@ body.deck #pannelloAccessi{display:none}
     riserve: () => $('qualityList') && $('qualityList').closest('.card'),
     // i conti economici: il database li manda solo a chi ha questa sezione
     bilanci: () => $('fsSection'),
+    // i totali del personale: anche questi arrivano solo a chi ha la sezione
+    personale: () => $('hrSection'),
   };
 
   function applicaAccesso(a) {
