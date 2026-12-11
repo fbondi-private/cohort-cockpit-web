@@ -469,6 +469,8 @@ body:not(.bloccato) #accesso{display:none}
 .utente .chi{display:flex; flex-direction:column; align-items:flex-end; line-height:1.35}
 .utente strong{color:var(--ink); font-weight:600; font-size:13.5px}
 .utente .btn{font-size:12px; padding:4px 10px}
+.utente .aiuto a{color:inherit; text-decoration:underline; text-underline-offset:2px}
+.utente .aiuto a:hover{color:var(--ink)}
 @media (max-width:760px){.utente .chi{align-items:flex-start}}
 .acc-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 18px; margin-top:12px}
 @media (max-width:760px){.acc-grid{grid-template-columns:minmax(0,1fr)}}
@@ -576,6 +578,7 @@ body.deck #pannelloAccessi{display:none}
     motivo_nessun_dato: 'I dati non sono ancora disponibili.',
     motivo_non_autenticato: 'Sessione scaduta: accedi di nuovo.',
     scade: d => `Accesso fino al ${d}`,
+    aiuto: 'Problemi? Scrivi a',
     mfa_attiva_h: 'Verifica in due passaggi',
     mfa_attiva_1: 'Per proteggere i dati, oltre alla password serve un codice da un\'app di autenticazione sul telefono (per esempio Google Authenticator, Microsoft Authenticator o 1Password).',
     mfa_attiva_2: 'Inquadra questo codice QR con l\'app, poi scrivi qui sotto il codice di 6 cifre che ti mostra.',
@@ -610,6 +613,7 @@ body.deck #pannelloAccessi{display:none}
     motivo_nessun_dato: 'The data is not available yet.',
     motivo_non_autenticato: 'Session expired: sign in again.',
     scade: d => `Access until ${d}`,
+    aiuto: 'Problems? Write to',
     mfa_attiva_h: 'Two-step verification',
     mfa_attiva_1: 'To protect the data, besides the password you need a code from an authenticator app on your phone (for example Google Authenticator, Microsoft Authenticator or 1Password).',
     mfa_attiva_2: 'Scan this QR code with the app, then type below the 6-digit code it shows.',
@@ -627,6 +631,8 @@ body.deck #pannelloAccessi{display:none}
   };
   // la schermata di accesso è sempre in inglese, qualunque sia la lingua del browser
   const T = TXT.en;
+  // a chi scrivere per un problema col cruscotto (scelta di Franco, 11/12/2026)
+  const ASSISTENZA = 'lucinda@eventboost.com';
 
   const $ = id => document.getElementById(id);
   document.querySelectorAll('#accesso [data-t]').forEach(el => {
@@ -723,6 +729,15 @@ body.deck #pannelloAccessi{display:none}
       s.textContent = TL.scade(new Date(a.scade_il).toLocaleDateString(TL === TXT.it ? 'it-IT' : 'en-GB'));
       chi.appendChild(s);
     }
+    // a chi scrivere se qualcosa non va: l'assistenza si chiede da qui (11/12/2026)
+    const aiuto = document.createElement('span');
+    aiuto.className = 'aiuto';
+    aiuto.append(TL.aiuto + ' ');
+    const posta = document.createElement('a');
+    posta.href = 'mailto:' + ASSISTENZA;
+    posta.textContent = ASSISTENZA;
+    aiuto.appendChild(posta);
+    chi.appendChild(aiuto);
     box.appendChild(chi);
     const esciBtn = document.createElement('button');
     esciBtn.className = 'btn';
