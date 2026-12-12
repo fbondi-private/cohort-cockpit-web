@@ -753,9 +753,13 @@ body.deck #pannelloAccessi{display:none}
     if (a.amministratore && typeof montaPannelloAccessi === 'function') {
       montaPannelloAccessi(sb, IT);
     }
+    // le novità dal gestionale da decidere e pubblicare, solo a chi amministra
+    if (a.amministratore && typeof montaNovita === 'function') montaNovita(sb, IT);
     // gli incassi: il codice arriva solo nella versione completa e il database
     // dice a chi mostrarli (profilo Incassi dell'accesso, 12/12/2026)
     if (a.incassi && typeof montaIncassi === 'function') montaIncassi(sb, a);
+    // la barra Cruscotto / Incassi / Gestione, per chi ha qualcosa oltre ai numeri
+    if (typeof montaViste === 'function') montaViste(IT, a);
   }
 
 
