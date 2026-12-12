@@ -753,6 +753,9 @@ body.deck #pannelloAccessi{display:none}
     if (a.amministratore && typeof montaPannelloAccessi === 'function') {
       montaPannelloAccessi(sb, IT);
     }
+    // gli incassi: il codice arriva solo nella versione completa e il database
+    // dice a chi mostrarli (profilo Incassi dell'accesso, 12/12/2026)
+    if (a.incassi && typeof montaIncassi === 'function') montaIncassi(sb, a);
   }
 
 
